@@ -1,5 +1,6 @@
 import { ArrowUpRight, Bug, Code2, Heart, Languages, Star } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useInView } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { CONTRIBUTING_URL, REPO_URL } from "../lib/links";
 import {
 	CREEM_ENABLED,
@@ -13,6 +14,7 @@ import {
 	SUPPORT_EMAIL_HREF,
 } from "../lib/sponsors";
 import { Details, SectionTitle } from "./Chapters";
+import { SponsorPlant } from "./SponsorPlant";
 
 /** Ways to help that cost nothing. */
 const OTHER_HELP = [
@@ -60,11 +62,11 @@ function PriceRow({
 				<span className="text-[26px] font-semibold tabular-nums tracking-[-0.02em] text-white">
 					{amount}
 				</span>
-				{period ? <span className="ml-1 text-[14px] text-white/45">{period}</span> : null}
+				{period ? <span className="ml-1 text-[14px] text-white/60">{period}</span> : null}
 			</p>
 			<div>
 				<p className="text-[16px] font-semibold text-white">{name}</p>
-				<p className="mt-1 text-[15px] leading-relaxed text-white/55">{body}</p>
+				<p className="mt-1 text-[15px] leading-relaxed text-white/65">{body}</p>
 			</div>
 		</div>
 	);
@@ -75,6 +77,9 @@ export function SponsorSection() {
 	// Read after mount: the page is pre-rendered without a URL, so render must not depend on it.
 	const [supportState, setSupportState] = useState<ReturnType<typeof getSupportReturnState>>(null);
 	useEffect(() => setSupportState(getSupportReturnState(window.location.search)), []);
+	const panelRef = useRef<HTMLDivElement>(null);
+	const seen = useInView(panelRef, { once: true, amount: 0.4 });
+	const [tier, setTier] = useState(3);
 	const supportProduct = getCreemProductById(supportState?.productId ?? null);
 
 	return (
@@ -83,7 +88,7 @@ export function SponsorSection() {
 				{supportState && !dismissedSupportState ? (
 					<div
 						role="status"
-						className={`mx-auto mb-12 flex max-w-[1000px] flex-col gap-3 rounded-[14px] px-5 py-4 sm:flex-row sm:items-center ${
+						className={`mx-auto mb-12 flex max-w-[1120px] flex-col gap-3 rounded-[14px] px-5 py-4 sm:flex-row sm:items-center ${
 							supportState.status === "success"
 								? "bg-reel/[0.08] shadow-[inset_0_0_0_1px_rgba(255,178,26,0.35)]"
 								: "bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)]"
@@ -97,7 +102,7 @@ export function SponsorSection() {
 							</p>
 							<a
 								href={SUPPORT_EMAIL_HREF}
-								className="text-[14px] text-white/55 underline-offset-4 hover:text-white hover:underline"
+								className="text-[14px] text-white/65 underline-offset-4 hover:text-white hover:underline"
 							>
 								{supportState.status === "success"
 									? "Need billing help?"
@@ -119,12 +124,15 @@ export function SponsorSection() {
 				</SectionTitle>
 
 				{/* One way to pay, one button: the amounts are a price list, not separate links */}
-				<div className="mx-auto mt-12 grid max-w-[1000px] overflow-hidden rounded-[22px] bg-ink-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+				<div
+					ref={panelRef}
+					className="panel mt-12 grid overflow-hidden md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,5fr)]"
+				>
 					<div className="flex flex-col p-7 md:p-10">
 						<h3 className="text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] text-white">
 							Sponsor monthly on GitHub
 						</h3>
-						<p className="mt-3 text-pretty text-[16px] leading-[1.6] text-white/55">
+						<p className="mt-3 text-pretty text-[16px] leading-[1.6] text-white/65">
 							Choose an amount on GitHub Sponsors. It renews each month, and you can cancel any time
 							from GitHub.
 						</p>
@@ -137,24 +145,34 @@ export function SponsorSection() {
 							>
 								<Heart className="h-[17px] w-[17px]" />
 								Sponsor on GitHub
-								<ArrowUpRight className="h-4 w-4 text-white/50" />
+								<ArrowUpRight className="h-4 w-4 text-white/65" />
 							</a>
-							<p className="mt-3 text-[14px] text-white/45">Payments are handled by GitHub.</p>
+							<p className="mt-3 text-[14px] text-white/60">Payments are handled by GitHub.</p>
 						</div>
 					</div>
 
-					<div className="border-t border-white/[0.07] px-7 py-3 md:px-10 md:py-5 lg:border-l lg:border-t-0">
-						<div className="divide-y divide-white/[0.07]">
-							{SPONSOR_TIERS.map((tier) => {
-								const [amount, ...name] = tier.name.split(" ");
+					{/* Pointing at a tier shows how far it grows the plant */}
+					<div className="mx-auto h-[300px] w-[240px] self-end md:h-[340px] md:w-full md:max-w-[270px]">
+						<SponsorPlant stage={seen ? tier : 0} />
+					</div>
+
+					<div className="border-t border-white/[0.07] py-2 md:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0">
+						<div className="divide-y divide-white/[0.07]" onPointerLeave={() => setTier(3)}>
+							{SPONSOR_TIERS.map(({ name: label, description }, i) => {
+								const [amount, ...name] = label.split(" ");
 								return (
-									<PriceRow
-										key={tier.name}
-										amount={amount}
-										period="/month"
-										name={name.join(" ")}
-										body={tier.description}
-									/>
+									<div
+										key={label}
+										onPointerEnter={() => setTier(i + 1)}
+										className="px-7 transition-colors duration-200 hover:bg-white/[0.03] md:px-9"
+									>
+										<PriceRow
+											amount={amount}
+											period="/month"
+											name={name.join(" ")}
+											body={description}
+										/>
+									</div>
 								);
 							})}
 						</div>
@@ -162,7 +180,7 @@ export function SponsorSection() {
 				</div>
 
 				{CREEM_ENABLED ? (
-					<div className="mx-auto mt-4 max-w-[1000px] rounded-[22px] bg-ink-2 px-7 py-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] md:px-10">
+					<div className="mx-auto mt-4 max-w-[1120px] rounded-[22px] bg-ink-2 px-7 py-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] md:px-10">
 						<h3 className="text-[18px] font-semibold text-white">Or give once by card</h3>
 						<ul className="mt-2 divide-y divide-white/[0.07]">
 							{CREEM_PRODUCTS.map((product) => (
@@ -188,7 +206,7 @@ export function SponsorSection() {
 					</div>
 				) : null}
 
-				<div className="mx-auto mt-16 max-w-[1000px]">
+				<div className="mx-auto mt-16 max-w-[1120px]">
 					<h3 className="text-[20px] font-semibold tracking-[-0.02em] text-white">
 						No budget? Help another way.
 					</h3>
@@ -205,18 +223,18 @@ export function SponsorSection() {
 									className="group flex h-full flex-col p-5 transition-colors hover:bg-white/[0.03]"
 								>
 									<span className="flex items-center gap-2.5 text-[15px] font-semibold text-white">
-										<Icon className="h-4 w-4 text-white/55" />
+										<Icon className="h-4 w-4 text-white/65" />
 										{label}
-										<ArrowUpRight className="ml-auto h-4 w-4 text-white/35 transition-colors group-hover:text-white" />
+										<ArrowUpRight className="ml-auto h-4 w-4 text-white/60 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
 									</span>
-									<span className="mt-1.5 text-[14px] leading-relaxed text-white/50">{body}</span>
+									<span className="mt-1.5 text-[14px] leading-relaxed text-white/65">{body}</span>
 								</a>
 							</li>
 						))}
 					</ul>
 				</div>
 
-				<div className="mx-auto mt-16 max-w-[1000px]">
+				<div className="mx-auto mt-16 max-w-[1120px]">
 					<h3 className="text-[20px] font-semibold tracking-[-0.02em] text-white">
 						Before you sponsor
 					</h3>

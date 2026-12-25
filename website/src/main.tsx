@@ -1,17 +1,17 @@
-import { MotionConfig } from "motion/react";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
 import "./lib/motion";
+import { MotionRoot } from "./components/MotionRoot";
 import { getFundingPageFromSearch } from "./lib/sponsors";
 
 const container = document.getElementById("root")!;
 const app = (
 	<React.StrictMode>
-		<MotionConfig reducedMotion="user">
+		<MotionRoot>
 			<App />
-		</MotionConfig>
+		</MotionRoot>
 	</React.StrictMode>
 );
 

@@ -1,6 +1,6 @@
 # ScreenMint
 
-> ScreenMint is a free, open-source (MIT) desktop screen recorder and editor for macOS 12.3+, Windows 10+ and Linux. It turns a raw screen recording into a polished video automatically: zooms that follow your clicks, a smoothed cursor and clean backgrounds. No account, no watermark, and recordings never leave your computer.
+> ScreenMint is a free, open-source (MIT) desktop screen recorder and editor for macOS 14+, Windows 10+ and Linux. It turns a raw screen recording into a polished video automatically: zooms that follow your clicks, a smoothed cursor and clean backgrounds. No account, no watermark, and recordings never leave your computer.
 
 ## What it does
 

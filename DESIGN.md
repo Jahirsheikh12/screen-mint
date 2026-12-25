@@ -9,8 +9,8 @@ colors:
   app-chrome: "#2b2b30"
   paper: "#f4f4f5"
   text-strong: "#ffffff"
-  text-secondary: "rgba(255, 255, 255, 0.55)"
-  text-tertiary: "rgba(255, 255, 255, 0.5)"
+  text-secondary: "rgba(255, 255, 255, 0.65)"
+  text-tertiary: "rgba(255, 255, 255, 0.6)"
   hairline: "rgba(255, 255, 255, 0.07)"
   reel: "#ffb21a"
   reel-hover: "#ffc247"
@@ -158,9 +158,9 @@ components:
 
 **Creative North Star: "The Product Is the Picture"**
 
-The ScreenMint website follows the category standard for screen-recorder sites, built to the craft level of Screen Studio and Cap. The product's real output leads. A looping export plays inside a desktop window. Editor screenshots sit bare on the ground. Pieces of the app (the recording bar, timeline zoom blocks, the export controls) are rebuilt in HTML, so every claim is shown working rather than illustrated. Nothing on the page is decoration invented for the concept.
+The ScreenMint website follows the category standard for screen-recorder sites, built to the craft level of Screen Studio and Cap. The product's real output leads. A looping export plays inside a desktop window. Editor screenshots sit bare on the ground. Pieces of the app (the recording bar, timeline zoom blocks, the export controls) are rebuilt in HTML, so every claim is shown working rather than illustrated. Features are playable: the visitor clicks to zoom, drags to smooth and frames a recording on the page. Where no real capture shows a capability, a vector drawing of it does.
 
-The world is a neutral near-black ground with one raised surface tone and hairline white edges. Type is Geist: large, tight, semibold headings over calm grey body copy. Amber (reel) is the one accent: it marks the primary action, the active state and the FAQ's quick-answer verdicts. Density is generous. Sections breathe on a 112/160px rhythm, tightening to 96/112px where a section continues the one before it. Each section has one heading and one supporting line, and its content is product media or a short spec list, never a grid of equal cards.
+The world is a neutral near-black ground with one raised surface tone and hairline white edges. Type is Geist: large, tight, semibold headings over calm grey body copy. Amber (reel) is the one accent: it marks the primary action, the active state and the FAQ's quick-answer verdicts. Density is generous. Sections breathe on a 112/160px rhythm, tightening to 96/112px where a section continues the one before it. Each section has one heading and one supporting line, and its content is product media, a working control or the bento grid.
 
 Confirmed rejections from the direction: novelty concept worlds, eyebrow and kicker labels above headings, glow and gradient chrome, and grids of equal cards.
 
@@ -170,7 +170,7 @@ Confirmed rejections from the direction: novelty concept worlds, eyebrow and kic
 - Near-black ground (#121212) with one raised tone; edges come from inset hairlines, not borders.
 - Amber reserved for the primary action and the active state.
 - Geist semibold headings with tight negative tracking; white-alpha greys for all secondary text.
-- Motion stays quiet: one scroll-linked moment and one authored moment, and both respect reduced motion.
+- One scroll-linked moment (How it works). Everything else moves on load, on input, or in a loop that runs only on screen, stops with the nav's pause button and rests under reduced motion.
 
 ## Colors
 
@@ -197,7 +197,10 @@ The palette is a near-monochrome dark world with one warm accent used sparingly.
 
 **The White-Alpha Rule.** All secondary text, dividers and quiet fills are white at reduced opacity over ink, never a separately mixed grey. That keeps every grey on the same temperature as the ground.
 
-**The Bundled Wallpaper Rule.** ScreenMint's own wallpapers (the six in website/public/images/wallpapers, copied from the app's public/wallpapers) are a sanctioned surface material, and they are used in exactly two places: the background picker stage and the closing panel. They are product output shown as a photograph, not page chrome, so they never stand in for a CSS gradient or a glow. Copy over a wallpaper sits under an ink scrim at 78%, with supporting text raised to 70% white for contrast.
+**The Bundled Wallpaper Rule.** ScreenMint's own wallpapers (the six in website/public/images/wallpapers, copied from the app's public/wallpapers) are a sanctioned surface material, and they appear only behind a recording or an editor window: the zoom studio, the background studio, the How it works stage and the closing panel. They are product output shown as a photograph, not page chrome, so they never stand in for a CSS gradient or a glow. Copy over a wallpaper sits on a near-black scrim (90% or more under the text), with supporting text raised to 75% white.
+
+### Illustration
+Drawings are flat vector shapes with no outlines: evening amber (#f4b65c, #fbdca3), ridge greens (#8fb5a1, #4d8a74, #28604f, #153f35) and paper (#fbf9f4), taken from the green-and-gold mark. These colors live inside drawings only, never in page chrome.
 
 ## Typography
 
@@ -282,47 +285,57 @@ Buttons are tactile and plain, like a native key.
 ### Navigation
 - At the top, the nav is transparent and spans a 1200px row. After 24px of scroll, it morphs over 500ms into a floating pill: max 1040px wide, 14px radius, nav glass at 80% with a backdrop blur and the Floating HUD shadow.
 - The layout is a three-column grid: the logo and wordmark (16px, 600), centered links, and a GitHub icon button plus a compact primary Download button.
-- Links are 14px at 55% white, turning white on hover. The section crossing the middle of the viewport sets the active link to white.
+- Links are 14px at 65% white, turning white on hover. The section crossing the middle of the viewport sets the active link to white.
 - On mobile, the menu opens a full-screen ink sheet with 26px semibold links on hairline rules. The links stagger in at 40ms each, and the primary button is pinned to the bottom.
 
 ### Window Frame (signature)
-A desktop window around product media. A 36px title bar holds three neutral dots and a centered 12.5px medium title at 55% white, above a hairline. The media below is a looping, muted 16:9 video that switches to controls under reduced motion. The frame uses raised ink, a 14px radius and the Desktop Window shadow. In the hero, it scales from 0.94 to 1 as it scrolls up into view.
+A desktop window around product media. A 36px title bar holds three neutral dots and a centered 12.5px medium title at 65% white, above a hairline. The media below is a looping, muted 16:9 video that plays only on screen and switches to controls when motion is off. The frame uses raised ink, a 14px radius and the Desktop Window shadow. In the hero it settles into place once on load.
 
 ### Recording Bar (signature)
-ScreenMint's HUD, rebuilt in HTML. It sits over the top edge of the hero window and appears in compact form in step one. The bar is app chrome at 95% with a blur, a 14px radius and a 48px height (44px compact). It holds semibold 14px items (Display, Record, Open) separated by 15% white vertical rules. The Record icon is the app's own record red, which is product fidelity and not a palette color.
+ScreenMint's HUD, rebuilt in HTML. It sits over the top edge of the hero window and appears in compact form in step one. The bar is app chrome at 95% with a blur, a 14px radius and a 48px height (44px compact). It holds semibold 14px items (Display, Record, Open) separated by 15% white vertical rules. The Record icon is the app's own record red, which is product fidelity and not a palette color. In the hero a pointer presses Record once after load, and the button shows a stop square and a running time for five seconds.
 
 ### Background Picker (signature)
-The background feature, working. The ScreenMint editor screenshot sits framed (7% inset padding) on one of six bundled wallpapers. The stage is 4:3 on mobile and 16:10 from sm, with a 22px radius, raised ink beneath the image, and the Stage shadow (a 1px white hairline plus a long black drop). Only the first wallpaper loads up front; the rest load as the section approaches. Choosing a wallpaper crossfades the stage on opacity over 450ms with the standard ease-out, and the switch is instant under reduced motion.
+The framing controls, working (`BackgroundStudio.tsx`). An 8:4 split: the stage with the illustrated recording on one of six bundled wallpapers, and a panel with the swatches and sliders for padding, roundness and shadow. Wallpapers crossfade over 600ms; padding moves on a spring by transform.
 
-Below the stage is a centered row of square swatches, 48px (56px from sm) at a 12px radius, 10px apart. At rest, a swatch has a 1px ring at 12% white, which rises to 35% white on hover. The active swatch gets a 2px ink gap and a 2px amber ring outside it, and every swatch presses to 0.95. The swatches are buttons with aria-pressed, inside a group labelled "Background". A 13.5px caption at 55% white sits under the row. The share image (og.jpg, 1200×630, used for the Open Graph and Twitter cards) is the same pairing: the editor screenshot on the black-liquid wallpaper.
+### Zoom Studio (signature)
+Auto zoom, playable (`ZoomStudio.tsx`). Camera, pointer and playhead are all read from one list of zooms and one 9s clock. A click on the picture adds a zoom at that point and time; the level buttons are the app's own six depths; blocks on the timeline select and seek. The scripted demo waits while a mouse is over the picture.
+
+### Cursor Studio
+A smoothing slider reshapes a shaky pointer path (dotted raw take, solid amber result) beside the two real cursor exports.
+
+### Bento
+Eight cells on a six-column grid from lg (one 3x2, two 3x1, three 2x1, one 4x1, one 2x1), two columns from sm, one below. Each cell is a `.panel` with one vector drawing above a 18px semibold title and a 15px line. The drawing's plain markup is its finished picture; the `.loop` classes only move it.
+
+### Slider
+`.slider`: a 6px track with an amber fill, a 20px white thumb and a 32px hit area (44px on touch). The thumb grows on hover and stretches slightly while dragged.
 
 ### Detail List
-A three-column list (one column below sm) under centered media, capped at 1000px, with 48px between columns. Each item sits on a 1px top rule at 8% white with 20px of padding above it. A 15px semibold white title is followed by a 15px relaxed description at 50% white.
+A three-column list (one column below sm) under centered media, with 48px between columns. Each item sits on a 1px top rule at 8% white with 20px of padding above it. A 15px semibold white title is followed by a 15px relaxed description at 65% white.
 
 ### Closing Panel
-One 28px-radius panel of raised ink (64px vertical padding, 96px from md) carrying the black-liquid wallpaper under an ink scrim at 78%. The content is raised above both layers: the 72px app mark, a Headline, one supporting line at 70% white (the scrim exception to the 55% default), and a primary and secondary button pair.
+One 28px-radius panel with the green and blue wallpaper under a side-to-side scrim. The headline, one line and the button pair sit left; the real editor screenshot rises into place on the right.
 
 ### How it works Track
-One raised panel (24px radius, inset edge) split 1 : 1.35 : 1 with hairline dividers. Each step starts with a track row: a white 24px numbered circle followed by a 12% white line running to the edge, so the three lines read as one rail. A 260px figure stage holds the rebuilt UI, and each figure plays its step on a shared 6s loop while it is on screen. Record: a pointer glides to the Record button, clicks with a ripple, and a blinking REC pill appears above the bar. Polish: the playhead sweeps the timeline, and the 2.0× zoom block turns amber, and the annotation brightens, exactly while the playhead is over them. Export: the quality pill slides from Medium to Good, then Export video presses, fills with progress (Exporting…) and reports Saved. The step name and copy sit below the figure.
+From lg, three steps scroll past one sticky stage. The same recording moves from desktop, to editor preview, to finished file, while the tools around it change: recording bar, timeline, export controls. A rail between the numbered steps fills with the scroll and the current number turns amber. Below lg each step is a panel with its own figure and nothing is sticky.
 
 ### Download Cards
-A 1/2/4-column list of raised-ink cards with a 16px radius, 20px padding and an inset edge. Each card has the OS mark (24px), the name with the chip in a lighter weight, a 14px note, and a full-width 40px button. The card matching the visitor's computer switches to an 8% amber fill, an amber inset edge, a "Your computer" badge and a primary button. The other cards use secondary buttons and hover to ink-hover.
+A 1/2/4-column list of raised-ink cards with a 16px radius, 20px padding and an inset edge. Each card opens with a drawing of installing on that system, then the OS mark, the name with the chip in a lighter weight, a 14px note, and a full-width 44px button. The recommended card's drawing loops; the others play on hover or focus. The card matching the visitor's computer switches to an 8% amber fill, an amber inset edge, a "Your computer" badge and a primary button. The other cards use secondary buttons and hover to ink-hover.
 
 ### Sponsor Panel
-One way to pay, one button. A raised-ink panel (22px radius, inset edge, max 1000px) splits 5:7. The left column holds a 20px semibold title ("Sponsor monthly on GitHub"), one line on how billing works, and the single "Sponsor on GitHub" secondary button pinned to the bottom with a 14px note under it. The right column is the tier list: a price list, not links, because every tier opens the same GitHub page. Each row is a 26px tabular amount with a 14px "/month" at 45% white, then a 16px semibold name over a 15px description at 55% white, on 7% white dividers. Below the panel come a four-up "help another way" link strip (one inset-edged block with hairline dividers, each link a 15px semibold label with a 16px icon and an arrow that turns white on hover, over a 14px line at 50% white), and the sponsoring questions shown open as a Detail List.
+One way to pay, one button. A panel in three parts from lg (4:3:5), with a mint plant drawing between the text and the tiers. Pointing at a tier shows how far it grows the plant; at rest it is fully grown. The left column holds a 20px semibold title ("Sponsor monthly on GitHub"), one line on how billing works, and the single "Sponsor on GitHub" secondary button pinned to the bottom with a 14px note under it. The right column is the tier list: a price list, not links, because every tier opens the same GitHub page. Each row is a 26px tabular amount with a 14px "/month" at 60% white, then a 16px semibold name over a 15px description at 65% white, on 7% white dividers. Below the panel come a four-up "help another way" link strip (one inset-edged block with hairline dividers, each link a 15px semibold label with a 16px icon and an arrow that turns white on hover, over a 14px line at 65% white), and the sponsoring questions shown open as a Detail List.
 
 ### FAQ
 The FAQ opens with quick answers, then topic tabs. Every answer is in the static HTML for search and answer engines: all tab panels are rendered, with the inactive ones `hidden`.
 - **Title:** the section title is centered, with the "Send an email" link as its supporting line.
-- **Quick answers:** one raised-ink panel (22px radius, inset edge at 7% white) split into four cells by 7% white hairlines: four columns from lg, two from sm, one below. Each cell holds the question (15px semibold at 70% white, two lines tall from sm so the verdicts align), a one-word verdict ("Yes" or "No", 40px semibold, -0.035em, amber) and the answer (15px at 55% white).
-- **Topic tabs:** a tablist (Recording, Editing & export, Install & more) on a 1px rule at 8% white, 820px wide. Tabs are 16px semibold (15px below sm), white/50 when inactive and white when selected, with a 2px amber underline and an amber tabular count (counts hide below sm). Arrow keys, Home and End move between tabs.
+- **Quick answers:** one raised-ink panel (22px radius, inset edge at 7% white) split into four cells by 7% white hairlines: four columns from lg, two from sm, one below. Each cell holds the question (15px semibold at 70% white, two lines tall from sm so the verdicts align), a one-word verdict ("Yes" or "No", 40px semibold, -0.035em, amber) and the answer (15px at 65% white).
+- **Topic tabs:** a tablist (Recording, Editing & export, Install & more) on a 1px rule at 8% white. Tabs are 16px semibold (15px below sm), white/50 when inactive and white when selected, with a 2px amber underline and an amber tabular count (counts hide below sm). Arrow keys, Home and End move between tabs.
 - **Panel:** each tab shows one raised-ink panel (22px radius, inset edge) of native disclosures, with a separate `name` per panel so one question stays open at a time.
 - **Row:** a 7% white divider and 20px of vertical padding. The question is 17px semibold at 85% white, turning white on hover and while open.
 - **Toggle:** a 28px amber circle at 12% fill holding an amber plus, which becomes a minus when open. The native marker is hidden.
 - **Answer:** 16px at 1.65 line height, 55% white, capped at 62ch.
 
 ### Inline Links
-Text links inside running copy (the FAQ's "Send an email", the release link under the download cards) are white with an underline at 25% white and a 5px offset. On hover the underline turns amber; the text color does not change. The release link sits centered 20px under the download cards, in a 14px line at 55% white.
+Text links inside running copy (the FAQ's "Send an email", the release link under the download cards) are white with an underline at 25% white and a 5px offset. On hover the underline turns amber; the text color does not change. The release link sits centered 20px under the download cards, in a 14px line at 65% white.
 
 ### Skip Link
 The first focusable element on the page. It is visually hidden until focused, then pins to the top-left at 16px as an amber pill (8px radius, 16px by 8px padding) with 14px semibold ink text, above the nav. It targets `<main id="main">`, which is focusable (tabindex -1) so focus actually moves. Smooth scrolling skips links marked `data-skip-link`, so the browser handles the jump natively.
@@ -331,7 +344,14 @@ The first focusable element on the page. It is visually hidden until focused, th
 Choice rows are toggles, such as the cursor takes. Each is a 12px-radius row with a 6px status dot. The active row has a 7% white fill and an amber dot. Inactive rows have a 25% white dot and a 4% fill on hover. Switching takes crossfades the media over 0.25s.
 
 ### Motion
-Motion is quiet and functional. Entrances and crossfades use the standard ease-out curve, cubic-bezier(0.16, 1, 0.3, 1). Colour state changes take 0.2s ease. Wallpaper switches in the background picker crossfade over 450ms. Smooth scrolling uses Lenis (lerp 0.1), and same-page links glide to an 88px offset. The How it works loops pause off screen. Every animation, including Lenis, autoplay and those loops, turns off under prefers-reduced-motion, which shows each figure's still frame instead.
+- **Entrances** are CSS, once, on load, so the pre-rendered page plays them before any script: headline words rise out of masks (800ms, 55ms apart), then supporting lines fade up 12px, then the window settles. Curve: cubic-bezier(0.22, 1, 0.36, 1).
+- **State** moves on springs: gliding pills and underlines at 380/34, stage and panels at 170/26, camera at 110/21.
+- **Loops** use `.loop` in index.css and run only inside `data-play="true"`, set by `usePlay()` when the figure is on screen and motion is allowed.
+- **Pause:** the nav's pause button turns off every loop, video and spring through `MotionRoot`. Reduced motion does the same and hides the button.
+- Sections never fade in on scroll. Same-page links glide with Lenis (lerp 0.1) to an 88px offset.
+
+### Legal and Support Pages
+The four `?page=` views share one layout: a slim header with a way back, the title beside one looping drawing, a four-way switcher (white for the current page), then ruled sections with a sticky "On this page" list from lg, and one email panel.
 
 ## Do's and Don'ts
 
@@ -339,15 +359,15 @@ Motion is quiet and functional. Entrances and crossfades use the standard ease-o
 - **Do** lead every claim with real ScreenMint output: an export in the window frame, a bare editor screenshot, or app UI rebuilt in HTML.
 - **Do** keep amber (#ffb21a) on the primary action and the active state only.
 - **Do** separate surfaces with raised ink (#18181a) and a 1px inset hairline at 7% white.
-- **Do** give headings Geist 600 with negative tracking (-0.03em to -0.038em) and pair each with one supporting line at 55% white.
+- **Do** give headings Geist 600 with negative tracking (-0.03em to -0.038em) and pair each with one supporting line at 65% white.
 - **Do** pair the primary button with a secondary button rather than a second amber action.
-- **Do** keep the bundled wallpapers to the background picker stage and the closing panel, and put copy over a wallpaper only under an ink scrim at 78%.
+- **Do** keep the bundled wallpapers behind recordings and editor windows, and put copy over a wallpaper only on a near-black scrim.
 - **Do** honor prefers-reduced-motion for every animation, the video autoplay and smooth scroll.
 
 ### Don't:
 - **Don't** put eyebrow or kicker labels above headings.
 - **Don't** use glow shadows, gradient fills or gradient text.
-- **Don't** lay features out as a grid of equal cards with icon tiles. Use media, a ruled list, or one raised panel.
+- **Don't** lay features out as a grid of equal cards with icon tiles. Bento cells vary in size, and each holds a drawing of the capability itself.
 - **Don't** cast shadows from cards or panels. Only windows and the recording bar float.
 - **Don't** invent proof: no testimonials, logos, counts, stars or benchmarks.
 - **Don't** redraw or recolor the green-and-gold ScreenMint mark.
