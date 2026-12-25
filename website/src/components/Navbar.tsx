@@ -5,6 +5,7 @@ import { REPO_URL } from "../lib/links";
 import { EASE_OUT, lenis } from "../lib/motion";
 import { CREEM_ENABLED } from "../lib/sponsors";
 import { GitHubIcon } from "./BrandIcons";
+import { PauseButton } from "./PauseButton";
 
 const NAV_LINKS = [
 	{ label: "Features", href: "#features" },
@@ -64,7 +65,10 @@ export function Navbar() {
 	const bar = floating && !open;
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 px-3 font-body text-paper md:px-6">
+		<motion.header
+			layoutRoot
+			className="fixed inset-x-0 top-0 z-50 px-3 font-body text-paper md:px-6"
+		>
 			<div
 				className={`mx-auto transition-[max-width,margin,padding,background-color,box-shadow] duration-500 ease-out ${
 					bar
@@ -75,7 +79,7 @@ export function Navbar() {
 				<nav className="grid h-14 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
 					<a
 						href="#top"
-						className="flex items-center gap-2.5 justify-self-start"
+						className="flex h-11 items-center gap-2.5 justify-self-start"
 						aria-label="ScreenMint home"
 					>
 						<img
@@ -96,27 +100,38 @@ export function Navbar() {
 									key={link.label}
 									href={link.href}
 									aria-current={isActive ? "true" : undefined}
-									className={`rounded-[8px] px-3 py-1.5 text-[14px] transition-colors ${
-										isActive ? "text-white" : "text-white/55 hover:text-white"
+									className={`relative rounded-[8px] px-3 py-1.5 text-[14px] transition-colors ${
+										isActive ? "text-white" : "text-white/65 hover:text-white"
 									}`}
 								>
-									{link.label}
+									{isActive ? (
+										<motion.span
+											layoutId="nav-active"
+											transition={{ type: "spring", stiffness: 380, damping: 34 }}
+											className="absolute inset-0 rounded-[8px] bg-white/[0.09]"
+										/>
+									) : null}
+									<span className="relative">{link.label}</span>
 								</a>
 							);
 						})}
 					</div>
 
-					<div className="flex items-center gap-1.5 justify-self-end">
+					<div className="flex items-center gap-1 justify-self-end md:gap-1.5">
+						<PauseButton />
 						<a
 							href={REPO_URL}
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label="ScreenMint on GitHub"
-							className="hidden h-9 w-9 items-center justify-center rounded-[8px] text-white/55 transition-colors hover:bg-white/[0.06] hover:text-white sm:flex"
+							className="hidden h-9 w-9 items-center justify-center rounded-[8px] text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white sm:flex"
 						>
 							<GitHubIcon className="h-[18px] w-[18px]" />
 						</a>
-						<a href="#download" className="btn-primary h-9 rounded-[8px] px-3.5 text-[14px]">
+						<a
+							href="#download"
+							className="btn-primary h-10 rounded-[8px] px-3.5 text-[14px] md:h-9"
+						>
 							Download
 						</a>
 						<button
@@ -125,7 +140,7 @@ export function Navbar() {
 							aria-label={open ? "Close menu" : "Open menu"}
 							aria-expanded={open}
 							aria-controls="mobile-nav"
-							className="flex h-9 w-9 items-center justify-center rounded-[8px] text-white/75 hover:text-white md:hidden"
+							className="flex h-11 w-11 items-center justify-center rounded-[8px] text-white/75 hover:text-white md:hidden"
 						>
 							{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
 						</button>
@@ -171,6 +186,6 @@ export function Navbar() {
 					</motion.div>
 				) : null}
 			</AnimatePresence>
-		</header>
+		</motion.header>
 	);
 }

@@ -1,8 +1,10 @@
-import { Chapters, HowItWorks, Specs } from "./components/Chapters";
+import { Bento } from "./components/Bento";
+import { Chapters } from "./components/Chapters";
 import { ClosingCta, Download } from "./components/Download";
 import { FAQ } from "./components/FAQ";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
+import { HowItWorks } from "./components/HowItWorks";
 import { LegalPage } from "./components/LegalPage";
 import { Navbar } from "./components/Navbar";
 import { SponsorSection } from "./components/SponsorSection";
@@ -30,7 +32,7 @@ export default function App() {
 				<Hero />
 				<Chapters />
 				<HowItWorks />
-				<Specs />
+				<Bento />
 				<Download />
 				<SponsorSection />
 				<FAQ />

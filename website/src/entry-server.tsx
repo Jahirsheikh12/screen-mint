@@ -1,6 +1,6 @@
-import { MotionConfig } from "motion/react";
 import { renderToString } from "react-dom/server";
 import App from "./App";
+import { MotionRoot } from "./components/MotionRoot";
 import { ALL_FAQS } from "./lib/faq";
 import { LICENSE_URL, REPO_URL } from "./lib/links";
 
@@ -11,9 +11,9 @@ const DESCRIPTION =
 /** The landing page as static HTML, for crawlers that never run JavaScript. */
 export function render() {
 	return renderToString(
-		<MotionConfig reducedMotion="user">
+		<MotionRoot>
 			<App />
-		</MotionConfig>,
+		</MotionRoot>,
 	);
 }
 

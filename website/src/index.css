@@ -51,31 +51,6 @@
 	}
 }
 
-/* ── Section headings (also used by LegalPage) ── */
-.section-eyebrow {
-	font-size: 13px;
-	font-weight: 500;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: #f59e0b;
-}
-
-.section-headline {
-	font-size: clamp(2.125rem, 4.6vw, 3.5rem);
-	font-weight: 600;
-	letter-spacing: -0.03em;
-	line-height: 1.08;
-	color: rgba(255, 255, 255, 0.92);
-	text-wrap: balance;
-}
-
-.section-copy {
-	font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
-	line-height: 1.6;
-	color: rgba(255, 255, 255, 0.55);
-	text-wrap: pretty;
-}
-
 /* ── Page shell (header + main only; the footer keeps its own look) ── */
 .site {
 	position: relative;
@@ -121,9 +96,11 @@ header ::selection {
 }
 .btn-primary:hover {
 	background: #ffc247;
+	transform: translateY(-1px);
 }
-.btn-primary:active {
-	transform: scale(0.98);
+.btn-primary:active,
+.btn-secondary:active {
+	transform: translateY(1px) scale(0.985);
 }
 
 /* Secondary action */
@@ -137,10 +114,503 @@ header ::selection {
 	color: #f4f4f5;
 	font-weight: 500;
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-	transition: background-color 0.2s ease;
+	transition:
+		background-color 0.2s ease,
+		transform 0.2s ease;
 }
 .btn-secondary:hover {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+/*
+ * Entrances: once, on load, in CSS so the pre-rendered page plays them before any script.
+ * Each headline word rises out of its own mask.
+ */
+.word {
+	display: inline-block;
+	overflow: clip;
+	overflow-clip-margin: 0.06em;
+	padding-bottom: 0.16em;
+	margin-bottom: -0.16em;
+	vertical-align: top;
+}
+.word > span {
+	display: inline-block;
+	animation: word-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.enter {
+	animation: enter-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.settle {
+	transform-origin: top;
+	animation: settle 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes word-rise {
+	from {
+		transform: translateY(118%);
+	}
+}
+@keyframes enter-up {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+@keyframes settle {
+	from {
+		transform: translateY(28px) scale(0.97);
+	}
+}
+
+/* FAQ: answers slide open where the browser can animate a disclosure, and simply open elsewhere. */
+.faq-item {
+	interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+	height: 0;
+	overflow: clip;
+	transition:
+		height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		content-visibility 0.32s allow-discrete;
+}
+.faq-item[open]::details-content {
+	height: auto;
+}
+.faq-panel:not([hidden]) {
+	animation: enter-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A raised surface: panels, cards and bento cells */
+.panel {
+	border-radius: 22px;
+	background: #18181a;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* Range input in the look of the app's sliders. The tall box is the touch target. */
+.slider {
+	display: block;
+	width: 100%;
+	height: 32px;
+	appearance: none;
+	background: transparent;
+	cursor: grab;
+	touch-action: pan-y;
+}
+.slider:active {
+	cursor: grabbing;
+}
+@media (pointer: coarse) {
+	.slider {
+		height: 44px;
+	}
+}
+.slider::-webkit-slider-runnable-track {
+	height: 6px;
+	border-radius: 3px;
+	background:
+		linear-gradient(#ffb21a, #ffb21a) 0 / calc(var(--fill) * 100%) 100% no-repeat
+		rgba(255, 255, 255, 0.14);
+}
+.slider::-moz-range-track {
+	height: 6px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.14);
+}
+.slider::-moz-range-progress {
+	height: 6px;
+	border-radius: 3px;
+	background: #ffb21a;
+}
+.slider::-webkit-slider-thumb {
+	width: 20px;
+	height: 20px;
+	margin-top: -7px;
+	appearance: none;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+	transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slider::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.slider:hover::-webkit-slider-thumb {
+	transform: scale(1.1);
+}
+.slider:active::-webkit-slider-thumb {
+	transform: scale(1.22, 1.06);
+}
+
+/*
+ * Loops for the drawings. They run only inside [data-play="true"], which usePlay() sets while the
+ * drawing is on screen and motion is allowed; otherwise they hold still.
+ */
+.loop {
+	animation-duration: 4s;
+	animation-iteration-count: infinite;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	animation-play-state: paused;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+[data-play="true"] .loop,
+[data-play-hover="true"]:is(:hover, :focus-visible) .loop {
+	animation-play-state: running;
+}
+.loop-caret {
+	animation: caret 1.1s step-end infinite paused;
+}
+.loop-ants {
+	animation: ants 0.9s linear infinite paused;
+}
+.loop-pick-a {
+	animation-name: pick-a;
+	animation-duration: 5s;
+}
+.loop-pick-b {
+	animation-name: pick-b;
+	animation-duration: 5s;
+}
+.loop-bar {
+	animation-name: bar;
+	animation-duration: 1.5s;
+	animation-timing-function: ease-in-out;
+}
+.loop-trim {
+	animation-name: trim;
+	animation-duration: 4.4s;
+}
+.loop-trim-shade {
+	transform-origin: right;
+	animation-name: trim-shade;
+	animation-duration: 4.4s;
+}
+.loop-chevron {
+	animation-name: chevron;
+	animation-duration: 1.4s;
+}
+.loop-draw {
+	stroke-dasharray: 1 2;
+	animation-name: draw;
+}
+.loop-pop {
+	transform-origin: 50% 100%;
+	animation-name: pop;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loop-file {
+	animation-name: file;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loop-progress {
+	transform-origin: left;
+	animation-name: progress;
+}
+.loop-layer-mid {
+	animation-name: layer-mid;
+	animation-duration: 4.6s;
+}
+.loop-layer-top {
+	animation-name: layer-top;
+	animation-duration: 4.6s;
+}
+.loop-pulse {
+	stroke-dasharray: 0.16 2;
+	stroke-dashoffset: -0.42;
+	animation-name: pulse-run;
+	animation-duration: 2.7s;
+}
+.loop-drop {
+	animation-name: drop;
+}
+.loop-shackle {
+	animation-name: shackle;
+}
+.loop-install {
+	animation-name: install;
+}
+.loop-launch {
+	animation-name: pop;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loop-coin {
+	animation-name: coin;
+}
+.loop-letter {
+	animation-name: letter;
+}
+.loop-strike {
+	stroke-dasharray: 1 2;
+	animation-name: draw;
+}
+
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+@keyframes ants {
+	to {
+		stroke-dashoffset: -16;
+	}
+}
+@keyframes pick-a {
+	0%,
+	44%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+	50%,
+	94% {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+@keyframes pick-b {
+	0%,
+	44%,
+	100% {
+		opacity: 0;
+		transform: scale(1.06);
+	}
+	50%,
+	94% {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes bar {
+	0%,
+	100% {
+		transform: none;
+	}
+	50% {
+		transform: scaleY(0.35);
+	}
+}
+@keyframes trim {
+	0%,
+	30%,
+	100% {
+		transform: none;
+	}
+	55%,
+	72% {
+		transform: translateX(98px);
+	}
+}
+@keyframes trim-shade {
+	0%,
+	30%,
+	100% {
+		transform: none;
+	}
+	55%,
+	72% {
+		transform: scaleX(0.02);
+	}
+}
+@keyframes chevron {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.25;
+	}
+}
+/* Holds, clears, then draws again, so the loop starts and ends on the finished line. */
+@keyframes draw {
+	0%,
+	58% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	66% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+	67% {
+		stroke-dashoffset: 1.02;
+		opacity: 0;
+	}
+	68% {
+		stroke-dashoffset: 1.02;
+		opacity: 1;
+	}
+	92%,
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+}
+@keyframes pop {
+	0%,
+	58%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+	66%,
+	84% {
+		opacity: 0;
+		transform: scale(0.82) translateY(6px);
+	}
+}
+@keyframes file {
+	0%,
+	60%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+	66%,
+	78% {
+		opacity: 0;
+		transform: translateY(-20px) scale(0.92);
+	}
+}
+@keyframes progress {
+	0%,
+	60% {
+		transform: none;
+	}
+	61% {
+		transform: scaleX(0);
+	}
+	84%,
+	100% {
+		transform: none;
+	}
+}
+@keyframes layer-mid {
+	0%,
+	100% {
+		transform: none;
+	}
+	50% {
+		transform: translateY(18px);
+	}
+}
+@keyframes layer-top {
+	0%,
+	100% {
+		transform: none;
+	}
+	50% {
+		transform: translateY(38px);
+	}
+}
+@keyframes pulse-run {
+	0% {
+		stroke-dashoffset: 0.18;
+	}
+	75%,
+	100% {
+		stroke-dashoffset: -1.02;
+	}
+}
+@keyframes drop {
+	0%,
+	60%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+	68% {
+		opacity: 0;
+		transform: none;
+	}
+	69% {
+		opacity: 0;
+		transform: translateY(-26px);
+	}
+	76% {
+		opacity: 1;
+		transform: translateY(-26px);
+	}
+	90% {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes shackle {
+	0%,
+	58%,
+	100% {
+		transform: none;
+	}
+	66%,
+	84% {
+		transform: translateY(-9px);
+	}
+}
+
+@keyframes install {
+	0%,
+	24%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+	58% {
+		opacity: 1;
+		transform: translate(123px, 2px) scale(0.7);
+	}
+	68% {
+		opacity: 0;
+		transform: translate(123px, 2px) scale(0.4);
+	}
+	69% {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	84% {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes coin {
+	0%,
+	58%,
+	100% {
+		transform: none;
+	}
+	74% {
+		transform: translate(-10px, -16px) rotate(-14deg);
+	}
+}
+@keyframes letter {
+	0%,
+	58%,
+	100% {
+		transform: none;
+	}
+	72%,
+	82% {
+		transform: translateY(34px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loop,
+	.word > span,
+	.enter,
+	.settle,
+	.faq-panel:not([hidden]) {
+		animation: none;
+	}
+	.faq-item::details-content {
+		transition: none;
+	}
 }
 
 /* Keyboard focus in the page (the footer keeps the browser default) */

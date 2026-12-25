@@ -1,3 +1,5 @@
+import { ArrowLeft, Mail } from "lucide-react";
+import { useEffect } from "react";
 import {
 	buildFundingPageHref,
 	type FundingPage,
@@ -5,87 +7,130 @@ import {
 	SUPPORT_EMAIL,
 	SUPPORT_EMAIL_HREF,
 } from "../lib/sponsors";
-import { Button } from "./ui/button";
-import { Card } from "./ui/card";
+import { LegalArt } from "./art/LegalArt";
+import { PauseButton } from "./PauseButton";
+
+const PAGES = ["terms", "privacy", "refund", "support"] as const;
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export function LegalPage({ page }: { page: FundingPage }) {
 	const content = getFundingPageContent(page);
 
+	useEffect(() => {
+		document.title = `${content.title} | ScreenMint`;
+	}, [content.title]);
+
 	return (
-		<div className="min-h-screen bg-[#121212] px-6 pb-16 pt-12 text-white">
-			<div className="mx-auto max-w-4xl">
-				<div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-					<Button
-						asChild
-						variant="outline"
-						className="h-auto rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-2 text-[13px] font-normal text-white/60 shadow-none transition-colors hover:bg-white/[0.02] hover:text-white [&_svg]:size-3.5"
-					>
-						<a href="/">
-							<svg
-								width="14"
-								height="14"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							>
-								<path d="m15 18-6-6 6-6" />
-							</svg>
-							Back to ScreenMint
-						</a>
-					</Button>
-					<a
-						href={SUPPORT_EMAIL_HREF}
-						className="text-[13px] text-white/35 transition-colors hover:text-white/65"
-					>
-						{SUPPORT_EMAIL}
+		<div className="site min-h-screen font-body">
+			<header className="mx-auto flex h-20 max-w-[1120px] items-center justify-between px-5 md:px-8 xl:px-0">
+				<a href="/" className="flex h-11 items-center gap-2.5" aria-label="ScreenMint home">
+					<img src="/images/screenmint-64.png" alt="" width={26} height={26} />
+					<span className="text-[16px] font-semibold tracking-[-0.01em]">ScreenMint</span>
+				</a>
+				<div className="flex items-center gap-2">
+					<PauseButton />
+					<a href="/" className="btn-secondary group h-11 px-4 text-[14px]">
+						<ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-[3px]" />
+						<span>
+							Back<span className="hidden sm:inline"> to ScreenMint</span>
+						</span>
 					</a>
 				</div>
+			</header>
 
-				<Card className="rounded-[32px] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(18,17,15,0.94)_0%,rgba(9,9,11,0.98)_100%)] p-8 shadow-none md:p-10 text-inherit">
-					<p className="section-eyebrow mb-4">ScreenMint</p>
-					<h1 className="section-headline mb-4">{content.title}</h1>
-					<p className="section-copy max-w-2xl">{content.description}</p>
-
-					<div className="mt-10 grid gap-4 md:grid-cols-4">
-						{(["terms", "privacy", "refund", "support"] as const).map((item) => (
-							<a
-								key={item}
-								href={buildFundingPageHref(item)}
-								className={`rounded-2xl border px-4 py-3 text-[13px] transition-colors ${
-									item === page
-										? "border-brand-500/25 bg-brand-500/[0.08] text-brand-300"
-										: "border-white/[0.06] bg-white/[0.02] text-white/45 hover:text-white/70"
-								}`}
-							>
-								{getFundingPageContent(item).title}
-							</a>
-						))}
+			<main className="mx-auto max-w-[1120px] px-5 pb-24 pt-10 md:px-8 md:pt-16 xl:px-0">
+				<div className="grid items-center gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+					<div>
+						<h1 className="text-balance font-display text-[clamp(2.5rem,5.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.038em] text-white">
+							{content.title.split(" ").map((word, i) => (
+								<span key={word}>
+									<span className="word">
+										<span style={{ animationDelay: `${i * 80}ms` }}>{word}</span>
+									</span>{" "}
+								</span>
+							))}
+						</h1>
+						<p
+							className="enter mt-5 max-w-[520px] text-pretty text-[18px] leading-[1.6] text-white/65"
+							style={{ animationDelay: "240ms" }}
+						>
+							{content.description}
+						</p>
 					</div>
+					<LegalArt page={page} />
+				</div>
 
-					<div className="mt-10 flex flex-col gap-8">
+				<nav
+					aria-label="Policies and support"
+					className="panel mt-14 grid grid-cols-2 gap-1 rounded-[16px] p-1.5 md:grid-cols-4"
+				>
+					{PAGES.map((item) => (
+						<a
+							key={item}
+							href={buildFundingPageHref(item)}
+							aria-current={item === page ? "page" : undefined}
+							className={`flex h-12 items-center justify-center rounded-[11px] px-3 text-center text-[15px] font-semibold transition-colors duration-200 ${
+								item === page
+									? "bg-white text-ink"
+									: "text-white/65 hover:bg-white/[0.06] hover:text-white"
+							}`}
+						>
+							{getFundingPageContent(item).title}
+						</a>
+					))}
+				</nav>
+
+				<div className="mt-16 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+					<nav aria-label="On this page" className="hidden lg:block">
+						<ul className="sticky top-10 space-y-1">
+							{content.sections.map((section) => (
+								<li key={section.title}>
+									<a
+										href={`#${slug(section.title)}`}
+										className="group flex h-11 items-center gap-3 text-[15px] font-medium text-white/65 transition-colors hover:text-white"
+									>
+										<span className="h-px w-5 bg-white/25 transition-[width,background-color] duration-300 group-hover:w-8 group-hover:bg-reel" />
+										{section.title}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+					<div>
 						{content.sections.map((section) => (
-							<Card
+							<section
 								key={section.title}
-								className="rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 shadow-none md:p-7 text-inherit"
+								id={slug(section.title)}
+								className="border-t border-white/[0.1] py-9 first:border-t-0 first:pt-0"
 							>
-								<h2 className="text-[22px] font-semibold tracking-[-0.03em] text-white">
+								<h2 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-white">
 									{section.title}
 								</h2>
-								<div className="mt-4 flex flex-col gap-3">
-									{section.body.map((paragraph) => (
-										<p key={paragraph} className="text-[15px] leading-relaxed text-white/32">
-											{paragraph}
-										</p>
-									))}
-								</div>
-							</Card>
+								{section.body.map((paragraph) => (
+									<p
+										key={paragraph}
+										className="mt-4 max-w-[66ch] break-words text-pretty text-[17px] leading-[1.7] text-white/70"
+									>
+										{paragraph}
+									</p>
+								))}
+							</section>
 						))}
+						<div className="panel mt-6 flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center md:p-8">
+							<p className="text-[18px] font-semibold tracking-[-0.015em] text-white">
+								Still have a question?
+								<span className="mt-1 block break-all text-[15px] font-normal tracking-normal text-white/65">
+									{SUPPORT_EMAIL}
+								</span>
+							</p>
+							<a href={SUPPORT_EMAIL_HREF} className="btn-primary h-12 px-6 text-[16px]">
+								<Mail className="h-[17px] w-[17px]" />
+								Send an email
+							</a>
+						</div>
 					</div>
-				</Card>
-			</div>
+				</div>
+			</main>
 		</div>
 	);
 }
